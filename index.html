@@ -132,7 +132,7 @@ footer { margin-top: 5rem; color: var(--muted); font-size: 0.875rem; }
 
   <main>
     <p class="thesis">I'm the engineer a small team hands the whole system to: backend, production infrastructure and the AI product.</p>
-    <p class="thesis-follow">I change it on measurements, not opinions: evals built from government records, and every new model tested on production data. Five years in production, working with LLMs since GPT-3.</p>
+    <p class="thesis-follow">I change it on measurements, not opinions: I made the AI that reads receipts twice as fast and 70% cheaper per document, and every new model is tested on real receipts. Five years in production, working with LLMs since GPT-3.</p>
 
     <figure class="split" aria-label="How my merged pull requests at Xpendit split: 54% backend, 27% frontend, 19% infrastructure">
       <div class="split-bar" aria-hidden="true">
@@ -154,15 +154,15 @@ footer { margin-top: 5rem; color: var(--muted); font-size: 0.875rem; }
           <h3>Senior Software Engineer, <a href="https://xpendit.com/">Xpendit</a></h3>
           <time>Sep 2024 to present</time>
         </header>
-        <p class="context">B2B expense-management SaaS processing 100k+ documents a month across 5 Latin American countries, with a team of 4 engineers. Promoted to Senior in 10 months. Remote from Lyon.</p>
+        <p class="context">B2B expense-management SaaS processing 100k+ receipts and invoices a month across 5 Latin American countries, with a team of 4 engineers. Promoted to Senior in 10 months. Remote from Lyon.</p>
         <ul>
-          <li><strong>Own the core AI feature end to end.</strong> Rebuilt receipt-to-expense extraction as a multi-stage, multi-provider LLM pipeline with structured outputs, guardrails and human review. Extraction time halved; cost per document cut 70%.</li>
-          <li><strong>Own production.</strong> I design its architecture on GCP and approve every change to it: Terraform infrastructure-as-code, CI/CD across 5 repositories, full-stack observability with OpenTelemetry. 99.9% uptime while capacity doubled, CI from 60 to 15 minutes, infrastructure cost cut 40%, and primary database peak CPU from 96% to 46% with a read replica.</li>
+          <li><strong>Own the core AI feature end to end.</strong> Rebuilt receipt-to-expense extraction as a multi-provider LLM pipeline with guardrails and human review: twice as fast, 70% cheaper per document.</li>
+          <li><strong>Built the AI's eval system from scratch</strong> (LLMOps): every change and every new model (10+) is tested on real receipts with known answers. It caught a production regression that quadrupled wrong-year dates, fixed within days.</li>
+          <li><strong>Own production on GCP.</strong> I design its architecture and approve every change (Terraform, CI/CD, OpenTelemetry). 99.9% uptime while users doubled, infrastructure cost cut 40%, CI from 60 to 15 minutes.</li>
           <li><strong>Full-stack on the product</strong> (Next.js, React, TypeScript): built an admin console that detects account setup problems and fixes them in one click, migrated core pages to a new design system and localized the product for Mexico.</li>
-          <li><strong>Built the evaluation stack from scratch:</strong> golden datasets labeled from tax-authority e-invoicing records (Colombia, Mexico, Peru), CI gates that catch regressions, LLM-as-a-judge, and 10+ frontier models benchmarked across 5 providers. The evals caught a production regression that quadrupled wrong-year dates, fixed within days.</li>
-          <li>Built multi-agent engineering workflows on Claude Code that take a ticket through design, TDD, code review, browser QA and merge.</li>
-          <li>Technical lead on enterprise deals: security and risk reviews for 6+ customers, SAML SSO, ERP integrations (SAP, QAD).</li>
-          <li>Run the company's technical interviews for engineering hires.</li>
+          <li>Built AI agent workflows (Claude Code) that take my tickets from design to tested, reviewed code, several in parallel.</li>
+          <li>Technical lead on enterprise deals: security reviews for 6+ customers, SAML single sign-on, ERP integrations (SAP, QAD).</li>
+          <li>Run the company's technical interviews for engineering hires, now remotely from Lyon.</li>
         </ul>
       </article>
 
@@ -173,9 +173,9 @@ footer { margin-top: 5rem; color: var(--muted); font-size: 0.875rem; }
         </header>
         <p class="context">Software and data consultancy in Santiago, Chile. Promoted from Software Engineer.</p>
         <ul>
-          <li>Built LLM and RAG pipelines for enterprise clients of a San Francisco AI consultancy, trying each new model as it shipped since GPT-3 was state of the art. Clients' manual work cut 60%.</li>
+          <li>For a San Francisco AI consultancy, built LLM and RAG pipelines for its enterprise clients, adopting each new model as it shipped since GPT-3. Their manual work cut 60%.</li>
           <li>Before AI coding tools existed, built 8+ production full-stack apps (Django, FastAPI, React) and their AWS infrastructure, including <a href="https://decidechile.cl/">DecideChile</a>, used by 1M+ people during Chile's national elections with zero-downtime deploys.</li>
-          <li>Led 3 engineers: MVP in 6 weeks, then 15+ features in 6 months at 90% sprint completion.</li>
+          <li>Led 3 engineers: shipped an MVP in 6 weeks, then 15+ features over the next 6 months.</li>
         </ul>
       </article>
     </section>
