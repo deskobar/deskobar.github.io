@@ -1,712 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="David Escobar's Personal Website">
-    <title>David Escobar | Developer</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            background: white;
-            border-radius: 20px;
-            padding: 60px 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            text-align: center;
-            animation: fadeIn 0.8s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .avatar {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            margin: 0 auto 30px;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
-            overflow: hidden;
-            border: 4px solid white;
-        }
-
-        .avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            color: #2d3748;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: #718096;
-            margin-bottom: 30px;
-        }
-
-        .description {
-            font-size: 1rem;
-            color: #4a5568;
-            margin-bottom: 40px;
-            line-height: 1.8;
-            text-align: left;
-        }
-
-        .links {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 50px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-        }
-
-        .btn-secondary {
-            background: white;
-            color: #667eea;
-            border: 2px solid #667eea;
-            box-shadow: none;
-        }
-
-        .btn-secondary:hover {
-            background: #f7fafc;
-        }
-
-        /* Experience Section */
-        .experience, .education, .awards {
-            margin-top: 50px;
-            padding-top: 40px;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .experience h2, .education h2, .awards h2 {
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-            color: #2d3748;
-            text-align: left;
-        }
-
-        .job {
-            margin-bottom: 35px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .job:last-child {
-            border-bottom: none;
-        }
-
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .job h3 {
-            font-size: 1.3rem;
-            color: #2d3748;
-            margin: 0;
-        }
-
-        .period {
-            font-size: 0.9rem;
-            color: #718096;
-            font-weight: 600;
-        }
-
-        .company {
-            color: #667eea;
-            margin-bottom: 12px;
-            font-weight: 600;
-            text-align: left;
-        }
-
-        .company a {
-            color: #667eea;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .company a:hover {
-            color: #764ba2;
-        }
-
-        .job ul, .experience ul {
-            text-align: left;
-            margin-left: 20px;
-            color: #4a5568;
-            line-height: 1.7;
-        }
-
-        .job ul li {
-            margin-bottom: 8px;
-        }
-
-        /* Education & Certifications */
-        .edu-item, .cert-item {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
-        .edu-item h3, .cert-item h3 {
-            font-size: 1.2rem;
-            color: #2d3748;
-            margin-bottom: 5px;
-        }
-
-        /* Awards */
-        .award-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-            background: #f7fafc;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .award-name {
-            font-weight: 600;
-            color: #2d3748;
-        }
-
-        .award-org {
-            color: #718096;
-            font-size: 0.9rem;
-        }
-
-        /* Languages */
-        .languages {
-            margin-top: 50px;
-            padding-top: 40px;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .languages h2 {
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-            color: #2d3748;
-            text-align: left;
-        }
-
-        .language-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-            background: #f7fafc;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .language-name {
-            font-weight: 600;
-            color: #2d3748;
-        }
-
-        .language-level {
-            color: #718096;
-            font-size: 0.9rem;
-        }
-
-        .cert-link {
-            color: #667eea;
-            text-decoration: none;
-            margin-left: 8px;
-            font-weight: 600;
-        }
-
-        .cert-link:hover {
-            color: #764ba2;
-            text-decoration: underline;
-        }
-
-        /* Skills Section */
-        .skills {
-            margin-top: 50px;
-            padding-top: 40px;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .skills h2 {
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-            color: #2d3748;
-            text-align: left;
-        }
-
-        .skill-category {
-            margin-bottom: 25px;
-            text-align: left;
-        }
-
-        .skill-category h4 {
-            font-size: 1.1rem;
-            color: #4a5568;
-            margin-bottom: 12px;
-            font-weight: 600;
-        }
-
-        .skill-tags {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            padding: 8px 20px;
-            background: #edf2f7;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            color: #4a5568;
-            font-weight: 500;
-        }
-
-        .projects {
-            margin-top: 50px;
-            padding-top: 40px;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .projects h2 {
-            font-size: 1.8rem;
-            margin-bottom: 15px;
-            color: #2d3748;
-            text-align: center;
-        }
-
-        .section-intro {
-            text-align: center;
-            color: #718096;
-            font-style: italic;
-            margin-bottom: 30px;
-        }
-
-        .project-card {
-            background: #f7fafc;
-            border-radius: 15px;
-            padding: 30px;
-            margin-bottom: 25px;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .project-card:hover {
-            border-color: #667eea;
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
-            transform: translateY(-2px);
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .project-header h3 {
-            font-size: 1.4rem;
-            color: #2d3748;
-            margin: 0;
-            flex: 1;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .project-link {
-            padding: 6px 16px;
-            background: white;
-            color: #667eea;
-            text-decoration: none;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border: 1px solid #667eea;
-            transition: all 0.3s ease;
-        }
-
-        .project-link:hover {
-            background: #667eea;
-            color: white;
-        }
-
-        .project-description {
-            color: #4a5568;
-            line-height: 1.7;
-            margin-bottom: 15px;
-            text-align: left;
-        }
-
-        .project-tech {
-            color: #2d3748;
-            margin-bottom: 15px;
-            font-size: 0.9rem;
-            text-align: left;
-        }
-
-        .project-tech strong {
-            color: #667eea;
-        }
-
-        .project-features {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 15px;
-        }
-
-        .feature-tag {
-            padding: 6px 14px;
-            background: white;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            color: #4a5568;
-            font-weight: 500;
-            border: 1px solid #e2e8f0;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 40px 20px;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            .subtitle {
-                font-size: 1rem;
-            }
-
-            .project-header {
-                flex-direction: column;
-            }
-
-            .project-links {
-                width: 100%;
-            }
-
-            .job-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .award-item {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .language-item {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .links {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-                text-align: center;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Escobar Rojas, Senior Full-stack Engineer (Backend & AI)</title>
+<meta name="description" content="Senior full-stack engineer specialized in backend and AI. I own production systems end to end and change them on measurements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F4F6F7;
+  --ink: #1B2430;
+  --muted: #5A6573;
+  --rule: #D6DCE1;
+  --before: #C3CBD2;
+  --accent: #2E6B5B;
+  --measure: 46rem;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 5rem;
+}
+
+/* Identity column */
+.identity { position: sticky; top: 4rem; align-self: start; }
+.identity img {
+  width: 5.5rem; height: 5.5rem; border-radius: 50%; object-fit: cover;
+  display: block; margin-bottom: 1.5rem;
+}
+.identity h1 { font-size: 1.75rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.015em; }
+.identity .role { margin-top: 0.5rem; color: var(--muted); line-height: 1.4; }
+.identity .place { margin-top: 1.25rem; color: var(--muted); font-size: 0.9375rem; }
+.identity ul { list-style: none; margin-top: 1.5rem; display: grid; gap: 0.4rem; font-size: 0.9375rem; }
+
+/* Content column */
+main { max-width: var(--measure); }
+.thesis {
+  font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.3rem);
+  line-height: 1.22;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.thesis-follow { margin-top: 1.25rem; font-size: 1.1875rem; color: var(--muted); max-width: 38rem; }
+
+section { margin-top: 4.5rem; }
+h2 {
+  font-size: 1rem; font-weight: 600; color: var(--muted);
+  padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.75rem;
+}
+
+/* Work split: the one chart, it shows "full-stack, backend first" at a glance */
+.split { margin-top: 2.5rem; max-width: 38rem; }
+.split-bar { display: flex; height: 0.75rem; gap: 2px; }
+.split-bar span { flex: 0 0 var(--p); }
+.split-bar span:nth-child(1), .k1 { background: var(--accent); }
+.split-bar span:nth-child(2), .k2 { background: #7FA89B; }
+.split-bar span:nth-child(3), .k3 { background: var(--before); }
+.split figcaption { margin-top: 0.75rem; font-size: 0.9375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; }
+.k { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: -0.9rem; vertical-align: middle; }
+.split .src { flex-basis: 100%; color: var(--muted); font-size: 0.875rem; }
+
+/* Experience */
+.job + .job { margin-top: 3rem; }
+.job header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.job h3 { font-size: 1.1875rem; font-weight: 600; }
+.job time { color: var(--muted); font-size: 0.9375rem; white-space: nowrap; }
+.job .context { margin-top: 0.3rem; color: var(--muted); font-size: 0.9375rem; }
+.job ul { margin-top: 1rem; padding-left: 1.1rem; display: grid; gap: 0.6rem; }
+.job li::marker { color: var(--accent); }
+.job li strong { font-weight: 600; }
+
+/* Skills and facts as definition lists */
+.facts { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.75rem 1.5rem; }
+.facts dt { font-weight: 500; }
+.facts dd { color: var(--ink); }
+.facts dd span { color: var(--muted); }
+
+.project + .project { margin-top: 1.75rem; }
+.project h3 { font-size: 1.0625rem; font-weight: 600; }
+.project p { margin-top: 0.3rem; }
+.project .stack { color: var(--muted); font-size: 0.9375rem; }
+
+footer { margin-top: 5rem; color: var(--muted); font-size: 0.875rem; }
+
+@media (max-width: 52rem) {
+  .page { grid-template-columns: 1fr; gap: 3rem; padding: 2.5rem 1.25rem 4rem; }
+  .identity { position: static; }
+  .measure { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; gap: 0.15rem; }
+  .facts dd { margin-bottom: 0.75rem; }
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="avatar">
-            <img src="assets/profile.jpeg" alt="David Escobar Rojas">
-        </div>
-        <h1>David Escobar Rojas</h1>
-        <p class="subtitle">DevOps Engineer & Software Engineer</p>
-        <p class="description">
-            Computer Science Engineer with 4+ years of experience in software engineering, DevOps, and machine learning 
-            for fintech and technology companies. Skilled in full-stack development (Python, JavaScript, TypeScript), 
-            cloud platforms (AWS, GCP), CI/CD automation, and Infrastructure as Code (Terraform, Docker). 
-            Proven ability to deliver scalable solutions and manage projects from concept to production.
-        </p>
-        
-        <div class="links">
-            <a href="https://github.com/deskobar" class="btn" target="_blank">
-                <span>GitHub</span>
-            </a>
-            <a href="https://www.linkedin.com/in/david-escobar-rojas/" class="btn" target="_blank">
-                <span>LinkedIn</span>
-            </a>
-        </div>
+<div class="page">
 
-        <div class="experience">
-            <h2>Professional Experience</h2>
-            
-            <div class="job">
-                <div class="job-header">
-                    <h3>DevOps Engineer</h3>
-                    <span class="period">Jul 2025 - Present</span>
-                </div>
-                <p class="company">
-                    <a href="https://xpendit.com/" target="_blank">Xpendit</a> · Santiago, Chile
-                </p>
-                <ul>
-                    <li>Automated AWS and GCP infrastructure using CI/CD pipelines (GitHub Actions, Terraform), reducing deployment time and errors</li>
-                    <li>Maintained 99.9% uptime while scaling user capacity 2x</li>
-                    <li>Configured New Relic monitoring and alerting, improving incident response by 30%</li>
-                </ul>
-            </div>
+  <aside class="identity">
+    <img src="assets/profile.jpeg" alt="Portrait of David Escobar Rojas">
+    <h1>David Escobar Rojas</h1>
+    <p class="role">Senior full-stack engineer, specialized in backend and AI</p>
+    <p class="place">Lyon, France</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/david-escobar-rojas/">LinkedIn</a></li>
+      <li><a href="https://github.com/deskobar">GitHub</a></li>
+      <li><a href="mailto:david.escobar.rojas@gmail.com">david.escobar.rojas@gmail.com</a></li>
+    </ul>
+  </aside>
 
-            <div class="job">
-                <div class="job-header">
-                    <h3>Software Engineer</h3>
-                    <span class="period">Sep 2024 - Jul 2025</span>
-                </div>
-                <p class="company">
-                    <a href="https://xpendit.com/" target="_blank">Xpendit</a> · Santiago, Chile
-                </p>
-                <ul>
-                    <li>Migrated legacy infrastructure to Terraform-based IaC in under 3 weeks</li>
-                    <li>Delivered client-facing features that contributed to new contract acquisition</li>
-                    <li>Reduced bug resolution times by 40% through direct engineering support</li>
-                </ul>
-            </div>
+  <main>
+    <p class="thesis">I'm the engineer a small team hands the whole system to: backend, production infrastructure and the AI product.</p>
+    <p class="thesis-follow">I change it on measurements, not opinions: evals built from government records, and every new model tested on production data. Five years in production, working with LLMs since GPT-3.</p>
 
-            <div class="job">
-                <div class="job-header">
-                    <h3>Machine Learning Engineer</h3>
-                    <span class="period">Jun 2024 - Aug 2024</span>
-                </div>
-                <p class="company">
-                    <a href="https://www.unholster.com/" target="_blank">Unholster</a> · Santiago, Chile
-                </p>
-                <ul>
-                    <li>Integrated LLMs and NLP pipelines to automate tasks, reducing manual work by 60%</li>
-                    <li>Developed internal ML workflow tooling similar to Model Context Protocol</li>
-                    <li>Optimized LLM pipeline performance by 35% using scalable architecture</li>
-                </ul>
-            </div>
+    <figure class="split" aria-label="How my merged pull requests at Xpendit split: 54% backend, 27% frontend, 19% infrastructure">
+      <div class="split-bar" aria-hidden="true">
+        <span style="--p:54%"></span><span style="--p:27%"></span><span style="--p:19%"></span>
+      </div>
+      <figcaption>
+        <span class="k k1"></span>Backend 54%
+        <span class="k k2"></span>Frontend 27%
+        <span class="k k3"></span>Infrastructure 19%
+        <span class="src">how my merged pull requests at Xpendit split</span>
+      </figcaption>
+    </figure>
 
-            <div class="job">
-                <div class="job-header">
-                    <h3>Technical Lead</h3>
-                    <span class="period">Mar 2024 - Aug 2024</span>
-                </div>
-                <p class="company">
-                    <a href="https://www.unholster.com/" target="_blank">Unholster</a> · Santiago, Chile
-                </p>
-                <ul>
-                    <li>Led 3 engineers and collaborated with product, design, and sales teams</li>
-                    <li>Delivered MVP in 6 weeks, on time and within budget</li>
-                    <li>Mentored junior staff, improving delivery speed and code quality</li>
-                </ul>
-            </div>
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
 
-            <div class="job">
-                <div class="job-header">
-                    <h3>Software Engineer</h3>
-                    <span class="period">Jan 2022 - Aug 2024</span>
-                </div>
-                <p class="company">
-                    <a href="https://www.unholster.com/" target="_blank">Unholster</a> · Santiago, Chile
-                </p>
-                <ul>
-                    <li>Developed and maintained 8+ web applications</li>
-                    <li>Built high-availability AWS platforms supporting 1M+ users</li>
-                    <li>Deployed zero-downtime infrastructure with AWS best practices</li>
-                </ul>
-            </div>
-        </div>
+      <article class="job">
+        <header>
+          <h3>Senior Software Engineer, <a href="https://xpendit.com/">Xpendit</a></h3>
+          <time>Sep 2024 to present</time>
+        </header>
+        <p class="context">B2B expense-management SaaS processing 100k+ documents a month across 5 Latin American countries, with a team of 4 engineers. Promoted to Senior in 10 months. Remote from Lyon.</p>
+        <ul>
+          <li><strong>Own the core AI feature end to end.</strong> Rebuilt receipt-to-expense extraction as a multi-stage, multi-provider LLM pipeline with structured outputs, guardrails and human review. Extraction time halved; cost per document cut 70%.</li>
+          <li><strong>Own production.</strong> I design its architecture on GCP and approve every change to it: Terraform infrastructure-as-code, CI/CD across 5 repositories, full-stack observability with OpenTelemetry. 99.9% uptime while capacity doubled, CI from 60 to 15 minutes, infrastructure cost cut 40%, and primary database peak CPU from 96% to 46% with a read replica.</li>
+          <li><strong>Built in-product automation</strong> from backend to UI (Next.js, React) that catches account and expense problems before they block users, fixed with one admin click. Moved core pages to a new design system.</li>
+          <li><strong>Built the evaluation stack from scratch:</strong> golden datasets from tax-authority records in 5 countries, CI gates that catch regressions, LLM-as-a-judge, and 10+ frontier models benchmarked across 5 providers. 90.8% of 936 judged Chilean documents fully correct.</li>
+          <li>Built multi-agent engineering workflows on Claude Code that take a ticket through design, TDD, code review, browser QA and merge.</li>
+          <li>Technical lead on enterprise deals: security and risk reviews for 6+ customers, SAML SSO, ERP integrations (SAP, QAD).</li>
+          <li>Run the company's technical interviews for engineering hires.</li>
+        </ul>
+      </article>
 
-        <div class="education">
-            <h2>Education & Certifications</h2>
-            <div class="edu-item">
-                <h3>Computer Science Engineering</h3>
-                <p class="company">University of Chile · 2016 - 2022</p>
-            </div>
-            <div class="cert-item">
-                <h3>HashiCorp Certified: Terraform Associate</h3>
-                <p class="company">
-                    2024 · 
-                    <a href="https://www.credly.com/badges/c0b40414-9972-456b-9878-b162cf4bccf3" target="_blank">View Certificate</a>
-                </p>
-            </div>
-        </div>
+      <article class="job">
+        <header>
+          <h3>Tech Lead, <a href="https://www.unholster.com/">Unholster</a></h3>
+          <time>Jan 2022 to Aug 2024</time>
+        </header>
+        <p class="context">Software and data consultancy in Santiago, Chile. Promoted from Software Engineer.</p>
+        <ul>
+          <li>Built LLM and RAG pipelines for enterprise clients of a San Francisco AI consultancy, trying each new model as it shipped since GPT-3 was state of the art. Clients' manual work cut 60%.</li>
+          <li>Before AI coding tools existed, built 8+ production full-stack apps (Django, FastAPI, React) and their AWS infrastructure, including <a href="https://decidechile.cl/">DecideChile</a>, used by 1M+ people during Chile's national elections with zero-downtime deploys.</li>
+          <li>Led 3 engineers: MVP in 6 weeks, then 15+ features in 6 months at 90% sprint completion.</li>
+        </ul>
+      </article>
+    </section>
 
-        <div class="skills">
-            <h2>Technical Skills</h2>
-            <div class="skill-category">
-                <h4>Languages</h4>
-                <div class="skill-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">JavaScript</span>
-                    <span class="tag">TypeScript</span>
-                    <span class="tag">SQL</span>
-                    <span class="tag">Git</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Technologies</h4>
-                <div class="skill-tags">
-                    <span class="tag">FastAPI</span>
-                    <span class="tag">Django</span>
-                    <span class="tag">React</span>
-                    <span class="tag">Next.js</span>
-                    <span class="tag">LangChain</span>
-                    <span class="tag">LlamaIndex</span>
-                    <span class="tag">TensorFlow</span>
-                    <span class="tag">AWS</span>
-                    <span class="tag">GCP</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">Terraform</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>Tools</h4>
-                <div class="skill-tags">
-                    <span class="tag">GitHub Actions</span>
-                    <span class="tag">Google Cloud Build</span>
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">ElasticSearch</span>
-                    <span class="tag">Redis</span>
-                    <span class="tag">New Relic</span>
-                </div>
-            </div>
-        </div>
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects you can try</h2>
+      <div class="project">
+        <h3><a href="https://gastum.vercel.app/">Gastum</a></h3>
+        <p>Personal budget app: upload a bank statement, get transactions categorized and charted.</p>
+        <p class="stack">FastAPI, Next.js, TypeScript, PostgreSQL</p>
+      </div>
+      <div class="project">
+        <h3><a href="https://t.me/AgendaFutbolBot">Agenda Fútbol</a></h3>
+        <p>Telegram bot that tells you which football matches air today in Chile, and on which channel. <a href="https://github.com/deskobar/agenda-futbol-telegram-bot">Bot source</a>, <a href="https://github.com/deskobar/agenda-futbol-telegram-api">API source</a>.</p>
+        <p class="stack">Python, FastAPI, GraphQL, PostgreSQL</p>
+      </div>
+    </section>
 
-        <div class="awards">
-            <h2>Awards & Recognition</h2>
-            <div class="award-item">
-                <span class="award-name">🏆 Peer Award</span>
-                <span class="award-org">Xpendit · 2024</span>
-            </div>
-            <div class="award-item">
-                <span class="award-name">⭐ Top Performer</span>
-                <span class="award-org">Unholster · 2023-2024</span>
-            </div>
-        </div>
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl class="facts">
+        <dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL</dd>
+        <dt>Backend and data</dt><dd>Django, FastAPI, Node.js, Celery, REST, GraphQL, PostgreSQL, Redis, Elasticsearch</dd>
+        <dt>LLM and AI</dt><dd>Multi-provider LLM orchestration, evals, LLM-as-a-judge, model routing, structured outputs, guardrails, RAG, fine-tuning, MCP, LangGraph, Langfuse</dd>
+        <dt>Cloud and infra</dt><dd>GCP, AWS, Terraform, Docker, GitHub Actions, OpenTelemetry</dd>
+        <dt>Frontend</dt><dd>React, Next.js, Tailwind, design systems, i18n</dd>
+      </dl>
+    </section>
 
-        <div class="languages">
-            <h2>Languages</h2>
-            <div class="language-item">
-                <span class="language-name">🇪🇸 Spanish</span>
-                <span class="language-level">Native</span>
-            </div>
-            <div class="language-item">
-                <span class="language-name">🇬🇧 English</span>
-                <span class="language-level">
-                    B2 · Políglota Certified
-                    <a href="https://drive.google.com/file/d/1G6TCa7wfiVc5-P02RgI0EJe3K3963QZM/view" target="_blank" class="cert-link">[View Certificate]</a>
-                </span>
-            </div>
-        </div>
+    <section aria-labelledby="education">
+      <h2 id="education">Education and languages</h2>
+      <dl class="facts">
+        <dt>Degree</dt><dd>Computer Science Engineering, University of Chile <span>(6-year program, 2016 to 2022)</span></dd>
+        <dt>Certification</dt><dd>HashiCorp Terraform Associate, 2024 <span>(<a href="https://www.credly.com/badges/c0b40414-9972-456b-9878-b162cf4bccf3">credential</a>)</span></dd>
+        <dt>Awards</dt><dd>Peer Award, Xpendit (2024); Top Performer, Unholster (2023, 2024)</dd>
+        <dt>Languages</dt><dd>Spanish (native), English (B2, <a href="https://drive.google.com/file/d/1G6TCa7wfiVc5-P02RgI0EJe3K3963QZM/view">certified</a>), French (learning)</dd>
+      </dl>
+    </section>
 
-        <div class="projects" id="projects">
-            <h2>Personal Projects</h2>
-            <p class="section-intro">Hobby projects built in my free time to explore new technologies and solve interesting problems.</p>
-            
-            <div class="project-card">
-                <div class="project-header">
-                    <h3>⚽ Agenda Fútbol Bot</h3>
-                    <div class="project-links">
-                        <a href="https://github.com/deskobar/agenda-futbol-telegram-bot" target="_blank" class="project-link">Bot</a>
-                        <a href="https://github.com/deskobar/agenda-futbol-telegram-api" target="_blank" class="project-link">API</a>
-                        <a href="https://t.me/AgendaFutbolBot" target="_blank" class="project-link">Try it!</a>
-                    </div>
-                </div>
-                <p class="project-description">
-                    A Telegram bot that helps you save time by querying football matches of the day without having to visit your favorite website directly. 
-                    Supports filtering by keywords and dates for quick searches.
-                </p>
-                <p class="project-tech">
-                    <strong>Tech Stack:</strong> Python • FastAPI • GraphQL • SQLAlchemy • Aurora Serverless PostgreSQL • Telegram Bot API
-                </p>
-                <div class="project-features">
-                    <span class="feature-tag">📅 Date filtering</span>
-                    <span class="feature-tag">🔍 Keyword search</span>
-                    <span class="feature-tag">⚡ Team aliases</span>
-                    <span class="feature-tag">🌐 GraphQL API</span>
-                </div>
-            </div>
+    <footer>Last updated December 2026.</footer>
+  </main>
 
-            <div class="project-card">
-                <div class="project-header">
-                    <h3>💰 Gastum - Personal Budget Manager</h3>
-                    <div class="project-links">
-                        <a href="https://gastum.vercel.app/" target="_blank" class="project-link">Try it!</a>
-                    </div>
-                </div>
-                <p class="project-description">
-                    A modern full-stack financial management application that helps users manage their finances by uploading bank statements, 
-                    automatically categorizing transactions, and providing detailed analytics with interactive charts.
-                </p>
-                <p class="project-tech">
-                    <strong>Tech Stack:</strong> FastAPI • Next.js 14 • TypeScript • PostgreSQL • SQLAlchemy • TailwindCSS • shadcn/ui • TanStack Query • Recharts
-                </p>
-                <div class="project-features">
-                    <span class="feature-tag">📊 Financial Analytics</span>
-                    <span class="feature-tag">📁 File Upload</span>
-                    <span class="feature-tag">🏷️ Auto Categorization</span>
-                    <span class="feature-tag">📈 Interactive Charts</span>
-                    <span class="feature-tag">🔐 JWT Auth</span>
-                    <span class="feature-tag">🎨 Modern UI</span>
-                </div>
-            </div>
-        </div>
-    </div>
+</div>
 </body>
 </html>
